@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-gradient-to-br from-slate-50 via-white to-slate-50 text-secondary-900;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-display font-bold tracking-tight;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #cbd5e1, #94a3b8);
+    border-radius: 10px;
+    border: 2px solid #f8fafc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #94a3b8, #64748b);
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Form styling with enhanced transitions */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+textarea,
+select {
+    @apply transition-all duration-250;
+    @apply border-secondary-200;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    @apply ring-2 ring-primary-200 border-primary-500 shadow-lg-glow;
+}
+
+input::placeholder {
+    @apply text-secondary-400;
+}
+
+/* Buttons with smooth transitions */
+@layer components {
+    .btn {
+        @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 inline-flex items-center justify-center whitespace-nowrap;
+    }
+
+    .btn-primary {
+        @apply bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:shadow-lg-glow hover:from-primary-700 hover:to-primary-800 active:scale-95;
+    }
+
+    .btn-primary:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+
+    .btn-secondary {
+        @apply bg-secondary-100 text-secondary-900 hover:bg-secondary-200 active:scale-95;
+    }
+
+    .btn-outline {
+        @apply border-2 border-primary-300 text-primary-600 hover:bg-primary-50 active:scale-95;
+    }
+
+    .btn-outline:hover {
+        @apply border-primary-500;
+    }
+
+    .btn-ghost {
+        @apply text-secondary-600 hover:bg-secondary-100 active:scale-95;
+    }
+
+    /* Cards with smooth hover effects */
+    .card {
+        @apply bg-white rounded-2xl shadow-card transition-all duration-300 hover:shadow-card-hover;
+    }
+
+    .card:hover {
+        @apply translate-y-[-2px];
+    }
+
+    .card-sm {
+        @apply rounded-xl shadow-sm hover:shadow-md;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent;
+    }
+
+    /* Badge styles */
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold transition-colors duration-250;
+    }
+
+    .badge-primary {
+        @apply bg-primary-100 text-primary-700;
+    }
+
+    .badge-success {
+        @apply bg-green-100 text-green-700;
+    }
+
+    .badge-warning {
+        @apply bg-amber-100 text-amber-700;
+    }
+
+    .badge-danger {
+        @apply bg-red-100 text-red-700;
+    }
+
+    /* Link styles */
+    .link {
+        @apply text-primary-600 hover:text-primary-700 underline underline-offset-2 transition-colors duration-250;
+    }
+
+    /* Input group */
+    .input-group {
+        @apply relative flex items-center;
+    }
+
+    .input-group input {
+        @apply pl-10;
+    }
+
+    .input-icon {
+        @apply absolute left-3 text-secondary-400;
+    }
+}
+
+/* Smooth fade-in for elements */
+@layer utilities {
+    .fade-in {
+        @apply animate-fade-in;
+    }
+
+    .slide-up {
+        @apply animate-slide-up;
+    }
+
+    .slide-down {
+        @apply animate-slide-down;
+    }
+
+    .slide-left {
+        @apply animate-slide-left;
+    }
+
+    .scale-in {
+        @apply animate-scale-in;
+    }
+}
+
+/* Smooth page transitions */
+html {
+    @apply scroll-smooth;
+}
+
+/* Selection styling */
+::selection {
+    @apply bg-primary-200 text-primary-900;
+}
+
+::-moz-selection {
+    @apply bg-primary-200 text-primary-900;
+}
+
+/* Loading skeleton */
+.skeleton {
+    @apply bg-gradient-to-r from-secondary-200 via-secondary-100 to-secondary-200 rounded;
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Smooth transitions for navigation */
+.navbar-link {
+    @apply relative text-secondary-700 hover:text-primary-600 transition-colors duration-250;
+}
+
+.navbar-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-600 to-primary-400 transition-all duration-300;
+    content: '';
+}
+
+.navbar-link:hover::after {
+    @apply w-full;
+}
+
+/* Card grid with stagger animation */
+.card-grid {
+    @apply grid gap-6;
+}
+
+.card-grid > * {
+    @apply animate-slide-up;
+}
+
+.card-grid > :nth-child(2) {
+    animation-delay: 50ms;
+}
+
+.card-grid > :nth-child(3) {
+    animation-delay: 100ms;
+}
+
+.card-grid > :nth-child(4) {
+    animation-delay: 150ms;
+}
+
+.card-grid > :nth-child(5) {
+    animation-delay: 200ms;
+}
+
+.card-grid > :nth-child(6) {
+    animation-delay: 250ms;
+}
+
+/* Smooth background gradient animation */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gradient-animate {
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* Price highlight */
+.price-highlight {
+    @apply text-2xl font-bold text-primary-600 transition-all duration-300;
+}
+
+/* Smooth overlay */
+.overlay-smooth {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm transition-all duration-300 z-40;
+}
+
+/* Focus ring styling */
+.focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all;
+}
+
+/* Success animation */
+@keyframes checkmark {
+    0% {
+        stroke-dashoffset: 50;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.checkmark {
+    stroke-dasharray: 50;
+    animation: checkmark 0.5s ease-out forwards;
+}
