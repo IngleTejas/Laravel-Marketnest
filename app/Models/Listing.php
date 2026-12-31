@@ -125,8 +125,11 @@ class Listing extends Model
     public function scopeSearch($query, $search)
     {
         if ($search) {
-            $query->where('title', 'like', "%$search%")
-                  ->orWhere('description', 'like', "%$search%");
+            $operator = $query->getConnection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
+            $query->where(function ($q) use ($search, $operator) {
+                $q->where('title', $operator, "%$search%")
+                  ->orWhere('description', $operator, "%$search%");
+            });
         }
         return $query;
     }
